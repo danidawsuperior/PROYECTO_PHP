@@ -1,6 +1,7 @@
 <?php
+//Seri mejor ponerlo en accesoDatos y en proreserva
 if (isset($_COOKIE['consultas'])) {
-    $msg = "Lo sentimos, solo se puede realizar una actualización por dia";
+    $mensajeError = "Lo sentimos, solo se puede realizar una actualización por dia";
 } else {
     setcookie("consultas", date("d/m/Y"), time() + 3600 * 24);
 }
@@ -24,6 +25,9 @@ if (isset($_COOKIE['consultas'])) {
         Muchas gracias <b><?= $comprobarSocio->nombre ?></b><BR>
         Se ha reservador su clase <b><?= $verClases->actividad ?></b><br>
         En la sala <b><?= $verClases->instalacion ?></b><br>
+
+        <button onclick="window.history.back()"> Volver</button> 
+
 </body>
 
 </html>
